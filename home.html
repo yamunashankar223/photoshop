@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simple Auth</title>
+    <style>
+        button {
+            padding: 8px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 10px;
+            border: black solid;
+        }
+
+        #status {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Simple Login System</h2>
+
+    <!-- Register -->
+    <button onclick="register()">Register</button>
+
+    <!-- Login -->
+    <button onclick="login()">Login</button>
+
+    <!-- Logout -->
+    <button onclick="logout()">Logout</button>
+
+    <p id="status"></p>
+
+    <script>
+        // REGISTER
+        function register() {
+            let name = prompt("Enter name:");
+            let email = prompt("Enter email:");
+            let password = prompt("Enter password:");
+
+            let user = { name, email, password };
+            localStorage.setItem("user", JSON.stringify(user));
+
+            alert("Registered Successfully!");
+        }
+
+        // LOGIN
+        function login() {
+            let email = prompt("Enter email:");
+            let password = prompt("Enter password:");
+
+            let user = JSON.parse(localStorage.getItem("user"));
+
+            if (user && email === user.email && password === user.password) {
+                localStorage.setItem("loggedIn", "true");
+                document.getElementById("status").innerText = "Welcome " + user.name;
+                alert("Login Successful!");
+            } else {
+                alert("Invalid details!");
+            }
+        }
+
+        // LOGOUT
+        function logout() {
+            localStorage.removeItem("loggedIn");
+            document.getElementById("status").innerText = "";
+            alert("Logged out!");
+        }
+
+        // AUTO CHECK (when page reloads)
+        window.onload = function () {
+            let user = JSON.parse(localStorage.getItem("user"));
+            let isLoggedIn = localStorage.getItem("loggedIn");
+
+            if (user && isLoggedIn) {
+                document.getElementById("status").innerText = "Welcome " + user.name;
+            }
+        };
+    </script>
+
+</body>
+
+</html>

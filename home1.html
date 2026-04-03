@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeyGiftoy Navbar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gold: #FFD700;
+            --dark-bg: #ffffff;
+            --text-color: #000;
+            --max-width: 1200px;
+            /* Limits page width */
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #141414;
+        }
+
+        .page-wrapper {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            background: #fff;
+            /* INNER white */
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-wrapper {
+            margin: 30px auto;
+            /* creates space around */
+        }
+
+        /* --- Notification Bar --- */
+        .notification-bar {
+            background: #fff8e1;
+            color: #856404;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 8px 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #ffeeba;
+        }
+
+        .scrolling-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 20s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(-100%, 0);
+            }
+        }
+
+        /* --- Navbar Main --- */
+        .navbar {
+            background: var(--dark-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+
+        /* The "Wrapper" to keep content centered */
+        .nav-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            /* Allows items to wrap to next row */
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img {
+            height: 100px;
+            width: 100px;
+            /* ADD this */
+            border-radius: 50%;
+            /* makes it perfectly circular */
+            object-fit: cover;
+            /* ensures the image fills the circle */
+            animation: logoOnOff 2s infinite ease-in-out;
+        }
+
+        @keyframes logoOnOff {
+            0% {
+                opacity: 0.2;
+                filter: brightness(0.5);
+            }
+
+            50% {
+                opacity: 1;
+                filter: brightness(1.3);
+            }
+
+            100% {
+                opacity: 0.2;
+                filter: brightness(0.5);
+            }
+        }
+
+        /* --- Navigation Links --- */
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: xx-large;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-gold);
+        }
+
+        /* --- Icons Section --- */
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon-btn,
+        .nav-icon {
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #333;
+            text-decoration: none;
+            background: none;
+            border: none;
+        }
+
+        /* --- Search Bar (The New Row) --- */
+        .search-row {
+            flex-basis: 100%;
+            /* Forces search to take full width */
+            display: flex;
+            justify-content: center;
+            /* Centers the search bar */
+            margin-top: 15px;
+
+        }
+
+        .search-container {
+
+            position: relative;
+            width: 60%;
+
+            max-width: 500px;
+            /* Limits search bar width */
+        }
+
+        .search-container input {
+            width: 100%;
+            font-size: 16px;
+            /* Changed from 80px */
+            padding: 10px 40px 10px 15px;
+
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            /* Rounded look */
+            background: #f5f5f5;
+            box-sizing: border-box;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .search-container input:focus {
+            border-color: var(--primary-gold);
+        }
+
+        .search-container i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+
+        /* --- Profile Dropdown --- */
+        .profile-wrapper {
+            position: relative;
+        }
+
+        .profile-img {
+
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            display: block;
+            /* Ensures better alignment */
+        }
+
+        .profile-wrapper:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 45px;
+            background: white;
+            min-width: 150px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            border-radius: 8px;
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+        }
+
+        .dropdown-content a:hover {
+            background: #f1f1f1;
+        }
+
+        /* --- Messaging --- */
+        .hidden {
+            display: none;
+        }
+
+        #msg-box {
+            position: absolute;
+            center: 0;
+            top: 50px;
+            background: #FFD700;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            width: 200px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 99;
+            color: #000;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-container {
+                justify-content: space-between;
+            }
+        }
+
+        /* GLOBAL PAGE WRAPPER */
+        .page-wrapper {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* navbar end */
+        /* navbar end */
+        /* navbar end */
+        /* navbar end */
+        /* navbar end */
+        /* hero img start */
+        /* Layout */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 40px;
+            background-image: url("image/page2.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            gap: 40px;
+            font-family: Arial, sans-serif;
+            animation: logoOnOff 2s infinite ease-in-out;
+        }
+
+        /* Image + Inside Glow */
+        .hero-img-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-img-wrap img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 12px;
+            display: block;
+            animation: logoOnOff 2s infinite ease-in-out;
+        }
+
+        @keyframes logoOnOff {
+            0% {
+                opacity: 0.2;
+                filter: brightness(0.5);
+            }
+
+            50% {
+                opacity: 1;
+                filter: brightness(1.3);
+            }
+
+            100% {
+                opacity: 0.2;
+                filter: brightness(0.5);
+            }
+        }
+
+        .inner-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            pointer-events: none;
+            animation: innerGold 3s infinite ease-in-out;
+        }
+
+        @keyframes innerGold {
+            0% {
+                box-shadow: inset 0 0 0px rgba(255, 215, 0, 0);
+            }
+
+            50% {
+                box-shadow: inset 0 0 60px rgba(255, 215, 0, 0.8);
+            }
+
+            100% {
+                box-shadow: inset 0 0 0px rgba(255, 215, 0, 0);
+            }
+        }
+
+        /* Text Animations */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1.5s forwards ease;
+        }
+
+        .delay {
+            animation-delay: 0.4s;
+        }
+
+        .delay2 {
+            animation-delay: 0.8s;
+        }
+
+        .delay3 {
+            animation-delay: 1.2s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Right Side: Content */
+        .hero-right {
+
+            max-width: 600px;
+            /* Add these lines */
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            /* Centers items horizontally */
+            text-align: left;
+            /* Centers the actual text lines */
+
+        }
+
+
+
+        /* Ensure the rating section centers */
+        .rating-container {
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 64px;
+            margin: 0 0 20px 0;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        p {
+            color: #fff;
+        }
+
+        .tagline {
+            font-size: 20px;
+            line-height: 1.4;
+            margin-bottom: 30px;
+            max-width: 500px;
+            opacity: 0.9;
+            color: #fff;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            color: #fff;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .explore {
+            background: hsl(59, 98%, 49%);
+            color: black;
+        }
+
+        .explore:hover {
+            transform: scale(1.05);
+        }
+
+        .enquiry {
+            background: transparent;
+            border: 2px solid #000;
+        }
+
+        .enquiry:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        /* Rating */
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatars {
+            display: flex;
+        }
+
+        .avatar {
+            width: 35px;
+            height: 35px;
+            background: #ccc;
+            border-radius: 50%;
+            margin-left: -8px;
+            border: 2px solid #fff;
+        }
+
+        .avatar:first-child {
+            margin-left: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .btn-group {
+                justify-content: center;
+            }
+
+            .rating {
+                flex-direction: column;
+            }
+
+            .hero-img-wrap img {
+                max-width: 320px;
+            }
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            animation: heroGlow 4s infinite ease-in-out;
+        }
+
+        @keyframes heroGlow {
+            0% {
+                box-shadow: inset 0 0 0px rgba(255, 215, 0, 0);
+            }
+
+            50% {
+                /* Bigger blur + stronger opacity */
+                box-shadow: inset 0 0 120px rgba(255, 215, 0, 1);
+            }
+
+            100% {
+                box-shadow: inset 0 0 0px rgba(255, 215, 0, 0);
+            }
+        }
+
+        .rating-text {
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .rating-text span {
+            display: block;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* why choose us */
+        /* why choose us */
+        /* why choose us */
+        /* why choose us */
+        /* why choose us */
+        .why-img-box {
+            width: 100%;
+            height: 180px;
+            /* adjust as needed */
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .why-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* makes all images uniform */
+        }
+
+        .why-choose-us {
+            padding: 60px 40px;
+            background: #f9f9f9;
+            text-align: center;
+        }
+
+        .why-choose-us h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .feature {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 1024px) {
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .why-choose-us h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* featured colllection*/
+        /* featured colllection*/
+        /* featured colllection*/
+        /* featured colllection*/
+        /* featured colllection*/
+        .featured {
+            padding: 50px 40px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .product-card {
+            background: #fff;
+            padding: 16px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+        }
+
+
+        .img-box {
+            width: 100%;
+            height: 220px;
+            /* fixed height for all images */
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* IMPORTANT: keeps image nicely cropped */
+        }
+
+        /* .img-box {
+            position: relative;
+        }
+
+        .img-box img {
+            width: 100%;
+            border-radius: 10px;
+            cursor: pointer;
+        } */
+
+        .img-link {
+            display: block;
+        }
+
+        .heart-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #fff;
+            border: none;
+            font-size: 20px;
+            padding: 6px 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .price {
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .shop {
+            background: #f7c600;
+            color: #000;
+        }
+
+        .customize {
+            background: #ddd;
+            color: #333;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        .highlight {
+            /* Use box-shadow instead of outline for rounded corners */
+            box-shadow: 0 0 0 3px #f7c600, 0 0 12px rgba(247, 198, 0, 0.8) !important;
+            outline: none;
+        }
+
+        .btn,
+        .heart-btn {
+            transition: all 0.3s ease;
+            /* This makes the yellow glow fade out nicely */
+        }
+
+        /* frequently asked question */
+        /* frequently asked question */
+        /* frequently asked question */
+        /* frequently asked question */
+        .faq-section {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 0 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .faq-box {
+            border: 2px solid#F1C40F;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .faq-box h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .faq-box p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #000;
+        }
+
+        /* 📱 Mobile Responsive */
+        @media (max-width: 600px) {
+            .faq-section h2 {
+                font-size: 26px;
+            }
+
+            .faq-box {
+                padding: 15px;
+            }
+
+            .faq-box h3 {
+                font-size: 18px;
+            }
+
+            .faq-box p {
+                font-size: 15px;
+            }
+        }
+
+        .offer-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #F1C40F;
+            padding: 50px 40px;
+            gap: 40px;
+            font-family: Arial, sans-serif;
+        }
+
+        .offer-left h2 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .offer-left h1 {
+            font-size: 40px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .offer-left .tagline {
+            font-size: 18px;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .offer-left .desc {
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 450px;
+        }
+
+        .offer-right .offer-badge {
+            width: 220px;
+            height: 220px;
+            background: #FFD700;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 5px solid #000;
+        }
+
+        .offer-right span {
+            font-size: 26px;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        /* 📱 Responsive */
+        @media (max-width: 768px) {
+            .offer-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .offer-right .offer-badge {
+                width: 180px;
+                height: 180px;
+            }
+
+            .offer-left h1 {
+                font-size: 32px;
+            }
+        }
+
+        .offer-animate {
+            font-size: 40px;
+            font-weight: 900;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        /* Bigger → Smaller → Normal */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+                /* Bigger */
+            }
+
+            100% {
+                transform: scale(1);
+                /* Back to normal */
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .offer-animate {
+                font-size: 28px;
+            }
+        }
+
+        /* frequently asked question */
+
+
+        /* --- Footer --- */
+        /* --- Footer --- */
+        /* --- Footer --- */
+        /* --- Footer --- */
+        footer {
+            background: #FFD700;
+            /* bright yellow */
+            padding: 40px 60px;
+            color: #000;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .footer-logo {
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-logo img {
+            width: 150px;
+            height: 150px;
+
+            margin-bottom: 10px;
+            border-radius: 50%;
+            /* makes it perfectly circular */
+            object-fit: cover;
+            /* ensures the image fills the circle */
+            animation: logoOnOff 2s infinite ease-in-out;
+        }
+
+        @keyframes logoOnOff {
+            0% {
+                opacity: 0.2;
+                filter: brightness(0.5);
+            }
+
+            50% {
+                opacity: 1;
+                filter: brightness(1.3);
+            }
+
+            100% {
+                opacity: 0.2;
+                filter: brightness(0.5);
+            }
+        }
+
+        .footer-logo h3 {
+            font-family: cursive;
+            margin: 0;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column ul li a {
+            text-decoration: none;
+            color: #000;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #444;
+        }
+
+        .contact p {
+            margin: 6px 0;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #000;
+            color: #fff;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 50%;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom a {
+            color: #000;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 1024px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+        }
+
+        /* BUTTON */
+        .custom-btn {
+            padding: 10px 20px;
+            background: #e6b800;
+            border: none;
+            cursor: pointer;
+            font-size: 30px;
+            border-radius: 10px;
+        }
+
+        /* POPUP BACKGROUND */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* POPUP BOX */
+        .popup-content {
+            background: #fff;
+            padding: 20px;
+            width: 350px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        /* IMAGE */
+        .popup-content img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* BUTTON */
+        .submit-btn {
+            margin-top: 15px;
+            padding: 10px;
+            background: #e6b800;
+            border: none;
+            cursor: pointer;
+        }
+
+
+
+        .features {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .feature {
+            width: 220px;
+            text-align: center;
+        }
+
+        .feature img {
+            width: 100%;
+            height: 160px;
+            /* SAME HEIGHT for all images */
+            object-fit: cover;
+            /* IMPORTANT */
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .features {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .feature {
+                width: 90%;
+            }
+
+            .feature img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-wrapper">
+
+        <div class="notification-bar">
+            <div class="scrolling-text">
+                🎉 Special Offer: Get 20% off on all gift boxes this week! Use code VIBEY20 at checkout. Free shipping
+                on
+                orders over $50! 🎁
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="image/page1.png" alt="Logo">
+                </div>
+
+                <ul class="nav-links">
+                    <li><a href="home1.html" class="active">Home</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blog.html">Blogs</a></li>
+                    <li><a href="contactus.html">Contact us</a></li>
+
+                    <li><a href="aboutus.html">About us</a></li>
+                </ul>
+
+                <div class="nav-icons">
+                    <div class="profile-wrapper">
+                        <img src="image/navlogo.jpg" alt="User" class="profile-img">
+                        <div class="dropdown-content">
+                            <a href="accountinformation.html">Account Information</a>
+                            <a href="ordercompletedpage.html">My Order</a>
+                            <a href="trackingpage.html">Tracking Order</a>
+                            <a href="passwordmanager.html">Password Manager</a>
+                            <a href="logout.html">Logout</a>
+
+                        </div>
+                    </div>
+                    <div class="nav-icons">
+                        <a href="whislist.html" class="icon-btn"><i class="fa-regular fa-heart"></i></a>
+
+                        <a href="cards.html" class="icon-btn"><i class="fa-solid fa-cart-shopping"></i></a>
+
+                        <button id="notification-btn" class="nav-icon">
+                            🔔 <span id="badge" class="dot"></span>
+                        </button>
+
+
+                        <div id="msg-box" class="hidden">
+                            <p>🎁 Order/Delivery Notifications
+
+                                We offer fast and reliable delivery to ensure your gifts arrive fresh, on time, and
+                                beautifully packaged. Choose from standard, express, or same-day delivery options at
+                                checkout
+                            </p>
+                        </div>
+                    </div>
+                    <!-----<a href="/wishlist" class="icon-btn"><i class="fa-regular fa-heart"></i></a>
+                <a href="/cart" class="icon-btn"><i class="fa-solid fa-cart-shopping"></i></a>
+
+                <button id="notification-btn" class="nav-icon">
+                    🔔 <span id="badge" class="dot"></span>
+                </button>
+
+                <div id="msg-box" class="hidden">
+                    <p>You have 3 new updates!</p>
+                </div>----------->
+                </div>
+
+                <div class="search-row">
+                    <div class="search-container">
+                        <input type="text" placeholder="Search for gifts...">
+                        <i class="fa fa-search"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!-- Page2 Hero Section -->
+        <!-- Page2 Hero Section -->
+        <!-- Page2 Hero Section -->
+        <!-- Page2 Hero Section -->
+        <!-- Page2 Hero Section -->
+        <section class="hero">
+
+            <div class="hero-left">
+                <!-- First glowing image -->
+                <div class="hero-img-wrap">
+                    <img src="image/page1.png" alt="Gift One">
+                    <div class="inner-glow"></div>
+                </div>
+
+
+            </div>
+
+            <div class="hero-right">
+                <h1 class="fade-in">Wrapped With Love</h1>
+                <p class="fade-in delay">
+                    Every gift tells a story — add your personal touch with thoughtful wrapping and heartfelt notes
+                </p>
+
+                <div class="btn-group fade-in delay2">
+                    <a href="categories.html">
+                        <button class="btn explore">Explore now</button>
+                    </a>
+                    <a href="directenquiry.html">
+                        <button class="btn enquiry">Enquiry</button>
+                    </a>
+
+
+
+
+                </div>
+
+                <div class="rating fade-in delay3">
+                    <div class="avatars">
+                        <span class="avatar"></span>
+                        <span class="avatar"></span>
+                        <span class="avatar"></span>
+                    </div>
+
+                    <div class="rating-text">
+                        <span>4.9k Ratings+</span>
+                        Trusted by 50k customers
+                    </div>
+                    <p><strong>5k+ Happy Customers</strong> Trusted worldwide</p>
+                </div>
+            </div>
+        </section>
+        <!-- why choose us -->
+        <!-- why choose us -->
+        <!-- why choose us -->
+        <!-- why choose us -->
+        <!-- why choose us -->
+        <section class="why-choose-us">
+            <h2>Why Choose Us</h2>
+            <div class="features">
+                <div class="feature">
+                    <img src="image/home1.jpg" alt="Curated Gift Collections">
+                    <h3>Curated Gift Collections</h3>
+                    <p>Handpicked gifts for every occasion, beautifully wrapped and ready to impress.</p>
+                </div>
+
+                <div class="feature">
+                    <img src="image/home2.jpg" alt="Personalization Options">
+                    <h3>Personalization Options</h3>
+                    <p>Make it truly yours with custom notes, engravings, and unique designs.</p>
+                </div>
+
+                <div class="feature">
+                    <img src="image/home3.jpg" alt="Fast & Reliable Delivery">
+                    <h3>Fast & Reliable Delivery</h3>
+                    <p>On-time delivery with trusted partners, ensuring your gifts arrive safely.</p>
+                </div>
+
+                <div class="feature">
+                    <img src="image/home4.jpg" alt="Easy & Secure Payments">
+                    <h3>Easy & Secure Payments</h3>
+                    <p>Multiple payment options with secure transactions for peace of mind.</p>
+                </div>
+            </div>
+        </section>
+        <!-- featured collection -->
+        <!-- featured collection -->
+        <!-- featured collection -->
+        <!-- featured collection -->
+        <!-- featured collection -->
+        <section class="featured">
+            <h2>Featured Collections</h2>
+
+            <div class="product-grid">
+
+                <!-- CARD 1 -->
+                <div class="product-card">
+                    <div class="img-box">
+                        <a href="#" class="img-link">
+                            <img src="image/home5.jpg" alt="Picture Frame 1">
+                        </a>
+                        <button class="heart-btn">❤</button>
+                    </div>
+                    <h3>The Picture Frame Set</h3>
+                    <p class="price">Rs: 1000 Per Package</p>
+                    <div class="btn-row">
+                        <a href="cards.html" class="btn shop">Shop Now</a>
+                        <a href="customized.html" class="btn customize">Customize</a>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="product-card">
+                    <div class="img-box">
+                        <a href="#" class="img-link">
+                            <img src="image/home6.jpg" alt="Custom Mug">
+                        </a>
+                        <button class="heart-btn">❤</button>
+                    </div>
+                    <h3>Besties Forever Mug</h3>
+                    <p class="price">Rs: 1000 Per Package</p>
+                    <div class="btn-row">
+                        <a href="cards.html" class="btn shop">Shop Now</a>
+                        <a href="customized.html" class="btn customize">Customize</a>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="product-card">
+                    <div class="img-box">
+                        <a href="#" class="img-link">
+                            <img src="image/home5.jpg" alt="Picture Frame 2">
+                        </a>
+                        <button class="heart-btn">❤</button>
+                    </div>
+                    <h3>The Picture Frame Set</h3>
+                    <p class="price">Rs: 1000 Per Package</p>
+                    <div class="btn-row">
+                        <a href="cards.html" class="btn shop">Shop Now</a>
+                        <a href="customized.html" class="btn customize">Customize</a>
+                    </div>
+                </div>
+
+                <!-- CARD 4 -->
+                <div class="product-card">
+                    <div class="img-box">
+                        <a href="#" class="img-link">
+                            <img src="image/home5.jpg" alt="Picture Frame 3">
+                        </a>
+                        <button class="heart-btn">❤</button>
+                    </div>
+                    <h3>The Picture Frame Set</h3>
+                    <p class="price">Rs: 1000 Per Package</p>
+                    <div class="btn-row">
+                        <a href="cards.html" class="btn shop">Shop Now</a>
+                        <a href="customized.html" class="btn customize">Customize</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <!-- OFFER AND FREQUENTLY ASKED QUESTION -->
+        <!-- OFFER AND FREQUENTLY ASKED QUESTION -->
+        <!-- OFFER AND FREQUENTLY ASKED QUESTION -->
+        <!-- OFFER AND FREQUENTLY ASKED QUESTION -->
+        <!-- OFFER AND FREQUENTLY ASKED QUESTION -->
+        <section class="offer-section">
+            <div class="offer-left">
+                <h2>Special offer & discounts</h2>
+
+                <h1 class="offer-animate">OFF SEASON COLLECTIONS GET 30%</h1>
+
+                <p class="tagline">"Unwrap the Joy – Special Offers Just for You!"</p>
+
+                <p class="desc">
+                    Celebrate every moment with thoughtful gifts at irresistible prices.
+                    Discover handpicked treasures for every occasion – now on limited-time discount!
+                </p>
+            </div>
+
+            <div class="offer-right">
+                <div class="offer-badge">
+                    <span>SPECIAL OFFER</span>
+                </div>
+            </div>
+        </section>
+        <section class="faq-section">
+
+
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-box">
+                <h3>1. What types of gifts do you offer?</h3>
+                <p>
+                    We offer a wide range of gifts for all occasions—birthdays, anniversaries,
+                    weddings, corporate events, and more. Our collection includes personalized
+                    items, luxury hampers, home décor, custom keepsakes, and curated gift boxes.
+                </p>
+            </div>
+
+            <div class="faq-box">
+                <h3>2. Do you offer gift wrapping or personalized messages?</h3>
+                <p>
+                    Yes! We offer free gift wrapping and the option to include a personalized
+                    message with every order. Simply select the option during checkout.
+                </p>
+            </div>
+
+            <div class="faq-box">
+                <h3>3. How long does delivery take?</h3>
+                <p>
+                    Delivery times vary depending on your location and the product. Standard
+                    shipping usually takes 3–7 business days, while express shipping is available
+                    for 1–3 day delivery. Custom/personalized items may take an extra 1–2 days
+                    for processing.
+                </p>
+            </div>
+        </section>
+
+
+
+
+        <!-- FOOTER -->
+        <!-- FOOTER -->
+        <!-- FOOTER -->
+
+        <footer>
+            <div class="footer-container">
+                <!-- Logo -->
+                <div class="footer-logo">
+                    <img src="image/page1.png" alt="VibeyGiftJoy Logo">
+                    <h3>VibeyGiftJoy</h3>
+                </div>
+
+                <!-- Customer Service -->
+                <div class="footer-column">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">My Account</a></li>
+                        <li><a href="#">Checkup</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Return</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blogs</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Career</a></li>
+                    </ul>
+                </div>
+
+                <!-- Information -->
+                <div class="footer-column contact">
+                    <h4>Our Information</h4>
+                    <p>Privacy</p>
+                    <p>Terms & Condition</p>
+                    <p>Customer Feedback</p>
+                    <p>Mobile: 123-456-789</p>
+                    <p>Email: Vibeygif@gmail.com</p>
+                    <p>Address: 12, North City-001</p>
+                    <div class="social-icons">
+                        <a href="#">W</a>
+                        <a href="#">F</a>
+                        <a href="#">I</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="footer-bottom">
+                © 2025 Giftery.co. All rights reserved.
+                <br>
+                <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+            </div>
+        </footer>
+    </div>
+    <script>
+        //navbar content//
+        //navbar content//
+        //navbar content//
+        //navbar content//
+
+        const btn = document.getElementById('notification-btn');
+        const msg = document.getElementById('msg-box');
+        const badge = document.getElementById('badge');
+
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            msg.classList.toggle('hidden');
+            if (badge) badge.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (!btn.contains(e.target) && !msg.contains(e.target)) {
+                msg.classList.add('hidden');
+            }
+        });
+
+        //featured collection//
+        //featured collection//
+        //featured collection//
+        //featured collection//
+        //JavaScript (click image → highlight buttons + heart)//
+
+
+
+
+        const allCards = document.querySelectorAll(".product-card");
+        let highlightTimeout; // Variable to store the timer
+
+        allCards.forEach(card => {
+            const imgLink = card.querySelector(".img-link");
+            const heart = card.querySelector(".heart-btn");
+            const shopBtn = card.querySelector(".shop");
+            const customizeBtn = card.querySelector(".customize");
+
+            imgLink.addEventListener("click", e => {
+                e.preventDefault();
+
+                // 1. Clear any existing timer so they don't overlap
+                clearTimeout(highlightTimeout);
+
+                // 2. Remove highlight from EVERY card immediately
+                allCards.forEach(otherCard => {
+                    otherCard.querySelector(".heart-btn").classList.remove("highlight");
+                    otherCard.querySelector(".shop").classList.remove("highlight");
+                    otherCard.querySelector(".customize").classList.remove("highlight");
+                });
+
+                // 3. Add highlight to the clicked card
+                heart.classList.add("highlight");
+                shopBtn.classList.add("highlight");
+                customizeBtn.classList.add("highlight");
+
+                // 4. SET TIMING: Automatically remove after 2 seconds (2000ms)
+                highlightTimeout = setTimeout(() => {
+                    heart.classList.remove("highlight");
+                    shopBtn.classList.remove("highlight");
+                    customizeBtn.classList.remove("highlight");
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+
+</html>

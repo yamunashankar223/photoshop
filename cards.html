@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cart UI</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-gold: #FFD700;
+            --dark-bg: #ffffff;
+            --text-color: #000;
+            --max-width: 1200px;
+            /* Limits page width */
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #141414;
+        }
+
+        .page-wrapper {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            background: #fff;
+            /* INNER white */
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-wrapper {
+            margin: 30px auto;
+            /* creates space around */
+        }
+
+        /* --- Notification Bar --- */
+        .notification-bar {
+            background: #fff8e1;
+            color: #856404;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 8px 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #ffeeba;
+        }
+
+        .scrolling-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 20s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(-100%, 0);
+            }
+        }
+
+        /* --- Navbar Main --- */
+        .navbar {
+            background: var(--dark-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+
+        /* The "Wrapper" to keep content centered */
+        .nav-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            /* Allows items to wrap to next row */
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img {
+            height: 100px;
+            width: 100px;
+            /* ADD this */
+            border-radius: 50%;
+            /* makes it perfectly circular */
+            object-fit: cover;
+            /* ensures the image fills the circle */
+            animation: logoOnOff 2s infinite ease-in-out;
+        }
+
+        @keyframes logoOnOff {
+            0% {
+                opacity: 0.2;
+                filter: brightness(0.5);
+            }
+
+            50% {
+                opacity: 1;
+                filter: brightness(1.3);
+            }
+
+            100% {
+                opacity: 0.2;
+                filter: brightness(0.5);
+            }
+        }
+
+        /* --- Navigation Links --- */
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: xx-large;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-gold);
+        }
+
+        /* --- Icons Section --- */
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon-btn,
+        .nav-icon {
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #333;
+            text-decoration: none;
+            background: none;
+            border: none;
+        }
+
+        /* --- Search Bar (The New Row) --- */
+        .search-row {
+            flex-basis: 100%;
+            /* Forces search to take full width */
+            display: flex;
+            justify-content: center;
+            /* Centers the search bar */
+            margin-top: 15px;
+
+        }
+
+        .search-container {
+
+            position: relative;
+            width: 60%;
+
+            max-width: 500px;
+            /* Limits search bar width */
+        }
+
+        .search-container input {
+            width: 100%;
+            font-size: 16px;
+            /* Changed from 80px */
+            padding: 10px 40px 10px 15px;
+
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            /* Rounded look */
+            background: #f5f5f5;
+            box-sizing: border-box;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .search-container input:focus {
+            border-color: var(--primary-gold);
+        }
+
+        .search-container i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+
+        /* --- Profile Dropdown --- */
+        .profile-wrapper {
+            position: relative;
+        }
+
+        .profile-img {
+
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            display: block;
+            /* Ensures better alignment */
+        }
+
+        .profile-wrapper:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 45px;
+            background: white;
+            min-width: 150px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            border-radius: 8px;
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+        }
+
+        .dropdown-content a:hover {
+            background: #f1f1f1;
+        }
+
+        /* --- Messaging --- */
+        .hidden {
+            display: none;
+        }
+
+        #msg-box {
+            position: absolute;
+            center: 0;
+            top: 50px;
+            background: #FFD700;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            width: 200px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 99;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-container {
+                justify-content: space-between;
+            }
+        }
+
+        /* GLOBAL PAGE WRAPPER */
+        .page-wrapper {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        body {
+            background: #efefef;
+            padding: 30px;
+        }
+
+        /* Container */
+        .wrapper {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Header */
+        .header {
+            display: grid;
+            grid-template-columns: 150px 1fr 200px;
+            background: #f4c400;
+            padding: 20px;
+            border-radius: 8px 8px 0 0;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        /* Row */
+        .cart-row {
+            display: grid;
+            grid-template-columns: 150px 1fr 200px 120px;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 20px;
+        }
+
+        /* Image */
+        .product img {
+            width: 120px;
+            border-radius: 5px;
+        }
+
+        /* Name */
+        .name {
+            font-size: 20px;
+        }
+
+        /* Quantity */
+        .qty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #999;
+            border-radius: 30px;
+            overflow: hidden;
+            width: fit-content;
+        }
+
+        .qty button {
+            border: none;
+            background: transparent;
+            padding: 8px 15px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .qty span {
+            padding: 8px 15px;
+            border-left: 1px solid #999;
+            border-right: 1px solid #999;
+        }
+
+        .item-price {
+            color: green;
+            font-weight: bold;
+            text-align: right;
+            font-size: 18px;
+        }
+
+        /* 📱 Responsive */
+        @media (max-width: 768px) {
+            .header {
+                display: none;
+            }
+
+            .cart-row {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .product img {
+                margin: auto;
+            }
+
+            .qty {
+                margin: auto;
+            }
+
+            .price {
+                text-align: center;
+            }
+        }
+
+        /* Main Layout */
+        .container {
+            display: flex;
+            justify-content: center;
+            /* center everything */
+            align-items: center;
+            gap: 80px;
+            /* control space between left & right */
+            padding: 50px;
+        }
+
+        /* LEFT SIDE */
+        .left {
+            flex: 1;
+            text-align: center;
+        }
+
+        .coupon-box {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .coupon-box input {
+            padding: 15px 20px;
+            border-radius: 30px;
+            border: 1px solid #aaa;
+            outline: none;
+            width: 200px;
+        }
+
+        .coupon-box button {
+            background: #f4b400;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .clear-cart {
+            margin-top: 40px;
+            color: #f4b400;
+            border-bottom: 2px solid black;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        /* RIGHT SIDE */
+        .right {
+            width: 350px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-right: 50px;
+        }
+
+        .right h2 {
+            margin-bottom: 20px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+        }
+
+        hr {
+            margin: 20px 0;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+
+        .checkout {
+            width: 100%;
+            padding: 12px;
+            background: #f4b400;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* 📱 MEDIA QUERY */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                gap: 30px;
+                padding: 20px;
+            }
+
+            .coupon-box {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .coupon-box input {
+                width: 100%;
+            }
+
+            .right {
+                width: 100%;
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* --- Footer --- */
+        /* --- Footer --- */
+        /* --- Footer --- */
+        /* --- Footer --- */
+        footer {
+            background: #FFD700;
+            /* bright yellow */
+            padding: 40px 60px;
+            color: #000;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .footer-logo {
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-logo img {
+            width: 150px;
+            height: 150px;
+
+            margin-bottom: 10px;
+            border-radius: 50%;
+            /* makes it perfectly circular */
+            object-fit: cover;
+            /* ensures the image fills the circle */
+            animation: logoOnOff 2s infinite ease-in-out;
+        }
+
+        @keyframes logoOnOff {
+            0% {
+                opacity: 0.2;
+                filter: brightness(0.5);
+            }
+
+            50% {
+                opacity: 1;
+                filter: brightness(1.3);
+            }
+
+            100% {
+                opacity: 0.2;
+                filter: brightness(0.5);
+            }
+        }
+
+        .footer-logo h3 {
+            font-family: cursive;
+            margin: 0;
+            font-size: x-large;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            font-size: x-large;
+
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column ul li a {
+            text-decoration: none;
+            color: #000;
+            transition: color 0.3s;
+            font-size: x-large;
+        }
+
+        .footer-column ul li a:hover {
+            color: #444;
+        }
+
+        .contact p {
+            margin: 6px 0;
+            font-size: x-large;
+
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #000;
+            color: #fff;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 50%;
+            font-size: 14px;
+            text-decoration: none;
+
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom a {
+            color: #000;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 1024px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="page-wrapper">
+
+        <div class="notification-bar">
+            <div class="scrolling-text">
+                🎉 Special Offer: Get 20% off on all gift boxes this week! Use code VIBEY20 at checkout. Free shipping
+                on
+                orders over $50! 🎁
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="image/page1.png" alt="Logo">
+                </div>
+
+                <ul class="nav-links">
+                    <li><a href="home1.html" class="active">Home</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blog.html">Blogs</a></li>
+                    <li><a href="contactus.html">Contact us</a></li>
+                    <li><a href="aboutus.html">About us</a></li>
+                </ul>
+
+                <div class="nav-icons">
+                    <div class="profile-wrapper">
+                        <img src="image/navlogo.jpg" alt="User" class="profile-img">
+                        <div class="dropdown-content">
+                            <a href="accountinformation1.html">Account Information</a>
+                            <a href="ordercompletedpage.html">My Order</a>
+                            <a href="trackingpage.html">Tracking Order</a>
+                            <a href="passwordmanager.html">Password Manager</a>
+                            <a href="logout.html">Logout</a>
+
+                        </div>
+                    </div>
+
+
+                    <div class="nav-icons">
+                        <a href="whislist.html" class="icon-btn"><i class="fa-regular fa-heart"></i></a>
+
+                        <a href="cards.html" class="icon-btn"><i class="fa-solid fa-cart-shopping"></i></a>
+
+                        <button id="notification-btn" class="nav-icon">
+                            🔔 <span id="badge" class="dot"></span>
+                        </button>
+
+
+                        <div id="msg-box" class="hidden">
+                            <p>🎁 Order/Delivery Notifications
+
+                                We offer fast and reliable delivery to ensure your gifts arrive fresh, on time, and
+                                beautifully packaged. Choose from standard, express, or same-day delivery options at
+                                checkout
+
+                            </p>
+                        </div>
+                    </div>
+                    <!-----<a href="/wishlist" class="icon-btn"><i class="fa-regular fa-heart"></i></a>
+                <a href="/cart" class="icon-btn"><i class="fa-solid fa-cart-shopping"></i></a>
+
+                <button id="notification-btn" class="nav-icon">
+                    🔔 <span id="badge" class="dot"></span>
+                </button>
+
+                <div id="msg-box" class="hidden">
+                    <p>You have 3 new updates!</p>
+                </div>----------->
+                </div>
+
+                <div class="search-row">
+                    <div class="search-container">
+                        <input type="text" placeholder="Search for gifts...">
+                        <i class="fa fa-search"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div class="wrapper">
+
+            <!-- Header -->
+            <div class="header">
+                <div>Product</div>
+                <div>Names</div>
+                <div>Quantity</div>
+            </div>
+
+            <!-- Item Row -->
+            <div class="cart-row">
+
+                <div class="product">
+                    <img src="image/blog2.jpg" alt="">
+                </div>
+
+                <div class="name">
+                    The Picture Frame set
+                </div>
+
+                <div class="qty">
+                    <button>-</button>
+                    <span>1</span>
+                    <button>+</button>
+                </div>
+
+                <div class="price">₹1000</div>
+
+            </div>
+
+        </div>
+        <div class="container">
+
+            <!-- Left Section -->
+            <div class="left">
+                <div class="coupon-box">
+                    <input type="text" id="coupon" placeholder="Couponcode">
+                    <button onclick="applyCoupon()">Apply coupon</button>
+                </div>
+            </div>
+            <p class="clear-cart">Clear Shopping cart</p>
+        </div>
+
+
+
+        <!-- Right Section -->
+        <div class="right">
+            <h2>Order Summary</h2>
+
+            <div class="row">
+                <span>Items</span>
+                <span>1</span>
+            </div>
+            <div class="row">
+                <span>Subtotal</span>
+                <span>Rs.1200</span>
+            </div>
+            <div class="row">
+                <span>Shipping</span>
+                <span>Rs.00.0</span>
+            </div>
+            <div class="row">
+                <span>Taxes</span>
+                <span>Rs.00.0</span>
+            </div>
+            <div class="row">
+                <span>Coupon Discount</span>
+                <span>Rs.200</span>
+            </div>
+
+            <hr>
+
+            <div class="total">
+                <span>Total</span>
+                <span class="item-price">₹1000</span>
+            </div>
+            <a href="checkoutpage.html">
+                <button class="checkout">Proceed to Checkout</button>
+            </a>
+
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <!-- FOOTER -->
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="footer-container">
+            <!-- Logo -->
+            <div class="footer-logo">
+                <img src="image/page1.png" alt="VibeyGiftJoy Logo">
+                <h3>VibeyGiftJoy</h3>
+            </div>
+
+            <!-- Customer Service -->
+            <div class="footer-column">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Checkup</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Return</a></li>
+                </ul>
+            </div>
+
+            <!-- Company -->
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Blogs</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Career</a></li>
+                </ul>
+            </div>
+
+            <!-- Information -->
+            <div class="footer-column contact">
+                <h4>Our Information</h4>
+                <p>Privacy</p>
+                <p>Terms & Condition</p>
+                <p>Customer Feedback</p>
+                <p>Mobile: 123-456-789</p>
+                <p>Email: Vibeygif@gmail.com</p>
+                <p>Address: 12, North City-001</p>
+                <div class="social-icons">
+                    <a href="#">W</a>
+                    <a href="#">F</a>
+                    <a href="#">I</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            © 2025 Giftery.co. All rights reserved.
+            <br>
+            <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+        </div>
+    </footer>
+    </div>
+    <script>
+        //navbar content//
+        //navbar content//
+        //navbar content//
+        //navbar content//
+
+        const btn = document.getElementById('notification-btn');
+        const msg = document.getElementById('msg-box');
+        const badge = document.getElementById('badge');
+
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            msg.classList.toggle('hidden');
+            if (badge) badge.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (!btn.contains(e.target) && !msg.contains(e.target)) {
+                msg.classList.add('hidden');
+            }
+        });
+
+
+        // PERSONAL INFO DATA
+        function loadPersonal() {
+            document.getElementById("fname").value = "Yamuna";
+            document.getElementById("lname").value = "K";
+            document.getElementById("email").value = "yamuna@email.com";
+            document.getElementById("phone").value = "9876543210";
+            document.getElementById("gender").value = "Female";
+        }
+
+        // ORDER (example data)
+        function loadOrder() {
+            document.getElementById("fname").value = "Order User";
+            document.getElementById("lname").value = "Details";
+            document.getElementById("email").value = "order@email.com";
+            document.getElementById("phone").value = "Order ID: #12345";
+            document.getElementById("gender").value = "Delivered";
+        }
+
+        // PASSWORD MANAGER
+        function loadPassword() {
+            document.getElementById("fname").value = "";
+            document.getElementById("lname").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("phone").value = "";
+            document.getElementById("gender").value = "Enter new password...";
+        }
+
+        // LOGOUT
+        function logout() {
+            alert("Logged out successfully!");
+            setTimeout(() => {
+                window.location.href = "home1.html";
+            }, 500);
+        }
+        //coupon code
+
+        function applyCoupon() {
+            let code = document.getElementById("coupon").value;
+
+            if (code === "") {
+                alert("Please enter a coupon code!");
+            } else {
+                alert("Coupon applied successfully!");
+            }
+        }
+
+
+    </script>
+</body>
+
+
+
+</html>
